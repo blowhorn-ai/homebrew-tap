@@ -56,4 +56,4 @@ The workflow file itself is sourced from [`packaging/homebrew-tap/`](https://git
 
 ## Contributing
 
-Commits, pull requests and comments in this repo carry no AI attribution; for Claude Code sessions, local and cloud, `.claude/hooks/no-ai-attribution.sh` and the `attribution` keys in `.claude/settings.json` enforce this.
+Commits, pull requests and comments in this repo carry no AI attribution; for Claude Code sessions, local and cloud, `.claude/hooks/no-ai-attribution.sh` and the `attribution` keys in `.claude/settings.json` enforce this. The hook checks only that text: files may mention or link to any vendor.
