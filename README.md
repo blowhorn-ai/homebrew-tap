@@ -34,12 +34,16 @@ The formula currently installs from the `v0.3.12` Git tag of [blowhorn-ai/tells]
 
 The `blowhorn` cask installs the Blowhorn CLI only (not the desktop app). It is a cask, not a formula: it unpacks the same Developer ID signed binaries that ship inside the desktop app, and a formula would rewrite their install names and break the signatures. The desktop app still ships as the DMG from [blowhorn.ai/download](https://blowhorn.ai/download/).
 
+Homebrew 7 refuses a tap it does not trust, so tap and trust it first:
+
 ```bash
+brew tap blowhorn-ai/tap
+brew trust blowhorn-ai/tap
 brew install blowhorn-ai/tap/blowhorn
 blowhorn setup
 ```
 
-Upgrade with `brew upgrade blowhorn`. Remove it with `brew uninstall blowhorn`. It needs macOS 13 or newer and your installed Google Chrome; no browser is downloaded.
+Upgrade with `brew upgrade blowhorn`, then run `blowhorn setup` again after every upgrade: until you do, the Chrome native host launcher still points at the removed version. Remove it with `brew uninstall blowhorn`. It needs macOS 13 or newer and your installed Google Chrome; no browser is downloaded.
 
 `Casks/blowhorn.rb` is stamped by `make release` in blowhorn-ai/blowhorn: that run attaches `blowhorn-cli-X.Y.Z-macos-universal.tar.gz` and its `.sha256` file to the public `vX.Y.Z` release of [blowhorn-ai/blowhorn-site](https://github.com/blowhorn-ai/blowhorn-site/releases), next to the DMG, and writes the cask's version and sha256 to match. Do not edit it by hand.
 
