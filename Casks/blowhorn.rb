@@ -2,8 +2,8 @@
 # Do not edit by hand; the next desktop release rewrites this file.
 
 cask "blowhorn" do
-  version "3.1.1"
-  sha256 "edfa49dc3a83c98245c53dd12b138d9d5b611756748dc4c9b260bab7720a0568"
+  version "3.1.2"
+  sha256 "9a5835740136395b7389c46daec546fcd83ecd328424eb6a143c64ca83965c6a"
 
   url "https://github.com/blowhorn-ai/blowhorn-site/releases/download/v#{version}/blowhorn-cli-#{version}-macos-universal.tar.gz"
   name "Blowhorn"
