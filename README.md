@@ -43,7 +43,7 @@ brew install blowhorn-ai/tap/blowhorn
 blowhorn setup
 ```
 
-Upgrade with `brew upgrade blowhorn`, then run `blowhorn setup` again after every upgrade: until you do, the Chrome native host launcher still points at the removed version. Remove it with `brew uninstall blowhorn`. It needs macOS 13 or newer and your installed Google Chrome; no browser is downloaded.
+Upgrade with `brew upgrade blowhorn`. The Chrome extension keeps connecting to the new version without running `blowhorn setup` again, unless you upgrade from a release older than 3.0.30. Remove it with `brew uninstall blowhorn`. It needs macOS 13 or newer and your installed Google Chrome; no browser is downloaded.
 
 `Casks/blowhorn.rb` is stamped by `make release` in blowhorn-ai/blowhorn: that run attaches `blowhorn-cli-X.Y.Z-macos-universal.tar.gz` and its `.sha256` file to the public `vX.Y.Z` release of [blowhorn-ai/blowhorn-site](https://github.com/blowhorn-ai/blowhorn-site/releases), next to the DMG, and writes the cask's version and sha256 to match. Do not edit it by hand.
 
