@@ -2,8 +2,8 @@
 # Do not edit by hand; the next desktop release rewrites this file.
 
 cask "blowhorn" do
-  version "3.3.0"
-  sha256 "06b91891179a45189f792d3b486311b7c1cc71d463e282b7823c02e62e1b9d68"
+  version "3.3.1"
+  sha256 "5c2f6e0ff8b3ac26ee1b3c1c604e63d4ae7217bc4eb93ce4f984032870079fe8"
 
   url "https://github.com/blowhorn-ai/blowhorn-site/releases/download/v#{version}/blowhorn-cli-#{version}-macos-universal.tar.gz"
   name "Blowhorn"
@@ -15,6 +15,18 @@ cask "blowhorn" do
   # The front door resolves the bundled engine next to itself, including
   # through this symlink.
   binary "blowhorn-cli-#{version}-macos-universal/bin/blowhorn"
+
+  # Homebrew marks what it unpacks as downloaded (com.apple.quarantine), and
+  # macOS then holds a binary's first start behind a prompt on the Mac's
+  # screen whenever anything but the terminal that ran brew starts it: Chrome
+  # starting blowhorn-host, a launchd job, an SSH session. The process waits,
+  # silent, until someone answers, which nobody does on an unattended Mac.
+  # The download is already held to the sha256 above and the binaries stay
+  # Developer ID signed.
+  postflight do
+    system_command "/usr/bin/xattr",
+                   args: ["-dr", "com.apple.quarantine", staged_path]
+  end
 
   caveats <<~EOS
     Run `blowhorn setup` to finish configuration. Automation drives your installed Google Chrome.
